@@ -8,6 +8,7 @@ export type Transaction = {
     categoryColor: string;
     account: string;
     notes?: string;
+    avatar?: string;
 }
 
 export type TransactionOption = {

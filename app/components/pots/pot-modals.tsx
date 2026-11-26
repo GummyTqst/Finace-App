@@ -14,7 +14,7 @@ export type PotModalData = {
   color: string;
 };
 
-const themes = [
+export const themes = [
   { name: "Green", value: "#277c78" },
   { name: "Yellow", value: "#f2cdac" },
   { name: "Cyan", value: "#82c9d7" },

@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Modal from "@/components/ui/modal";
 import {
   createTransaction,
   type TransactionActionState,
 } from "@/lib/finance-actions";
 import type { TransactionOption } from "./types";
+import TransactionAvatarPicker from "./transaction-avatar-picker";
 
 type Props = {
   isOpen: boolean;
@@ -25,6 +26,7 @@ export default function TransactionModal({
   accounts,
   categories,
 }: Props) {
+  const [avatar, setAvatar] = useState("receipt");
   const [state, formAction, pending] = useActionState(
     createTransaction,
     initialState,
@@ -44,18 +46,16 @@ export default function TransactionModal({
       description="Record money coming in or going out."
     >
       <form action={formAction} className="mt-500 space-y-300">
-        <label className="block">
-          <span className="mb-100 block text-sm font-bold text-grey-900">
-            Description
-          </span>
-
-          <input
-            name="description"
-            required
-            placeholder="e.g. Grocery shopping"
-            className="field pl-300"
-          />
-        </label>
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-300">
+          <label className="block">
+            <span className="mb-100 block text-sm font-bold text-grey-900">Avatar</span>
+            <TransactionAvatarPicker value={avatar} onChange={setAvatar} />
+          </label>
+          <label className="block">
+            <span className="mb-100 block text-sm font-bold text-grey-900">Description</span>
+            <input name="description" required placeholder="e.g. Grocery shopping" className="field pl-300" />
+          </label>
+        </div>
 
         <div className="grid grid-cols-1 gap-300 sm:grid-cols-2">
           <label className="block">

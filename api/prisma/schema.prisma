@@ -78,6 +78,7 @@ model Transaction {
   date        DateTime
   notes       String?
   recurringId String?              // links to RecurringTransaction if auto-generated
+  avatar      String?              @default("receipt")
   createdAt   DateTime @default(now())
 
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)

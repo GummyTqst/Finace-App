@@ -32,6 +32,7 @@ export async function createTransaction(
         categoryId: value(form, "categoryId") || undefined,
         type: value(form, "type"),
         description: value(form, "description"),
+        avatar: value(form, "avatar") || "receipt",
         amount: value(form, "amount"),
         date: value(form, "date"),
         notes: value(form, "notes") || undefined,

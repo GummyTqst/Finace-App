@@ -141,6 +141,7 @@ export const TransactionScalarFieldEnum = {
   date: 'date',
   notes: 'notes',
   recurringId: 'recurringId',
+  avatar: 'avatar',
   createdAt: 'createdAt'
 } as const
 

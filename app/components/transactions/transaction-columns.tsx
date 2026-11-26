@@ -5,6 +5,7 @@ import {
   
 import { formatCurrency } from "@/lib/format";
 import type { Transaction } from "./types";
+import { TransactionAvatar } from "./transaction-avatar-picker";
   
 export const transactionFeatures = tableFeatures({});
   
@@ -23,14 +24,7 @@ return columnHelper.columns([
     
             return (
                 <div className="flex min-w-0 items-center gap-300">
-                    <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
-                    style={{
-                        backgroundColor: transaction.categoryColor,
-                    }}
-                    >
-                    {transaction.description.charAt(0).toUpperCase()}
-                    </span>
+                    <TransactionAvatar avatarId={transaction.avatar} />
         
                     <span className="truncate font-bold text-grey-900">
                     {transaction.description}

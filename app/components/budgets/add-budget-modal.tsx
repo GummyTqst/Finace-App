@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createBudget, deleteBudget, editBudget } from "@/lib/finance-actions";
 import Modal from "@/components/ui/modal";
-import { ThemeSelect } from "@/components/pots/pot-modals";
+import { ThemeSelect, themes } from "@/components/pots/pot-modals";
 
 type BudgetModalData = {
   id: string;
@@ -25,24 +25,17 @@ const categories = [
   "General",
 ];
 
-const themes = [
-  { name: "Green", value: "#277c78" },
-  { name: "Yellow", value: "#f2cdac" },
-  { name: "Cyan", value: "#82c9d7" },
-  { name: "Navy", value: "#626070" },
-  { name: "Red", value: "#c94736" },
-  { name: "Purple", value: "#826cb0" },
-  { name: "Turquoise", value: "#597c7c" },
-  { name: "Orange", value: "#f2c94c" },
-];
-
 export default function AddBudgetModal({
   usedCategories,
+  usedColors,
 }: {
   usedCategories: string[];
+  usedColors: string[];
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [themeColor, setThemeColor] = useState("#277c78");
+  const [themeColor, setThemeColor] = useState(
+    () => themes.find((theme) => !usedColors.includes(theme.value))?.value ?? themes[0].value,
+  );
 
   async function submit(formData: FormData) {
     await createBudget(formData);
@@ -101,31 +94,7 @@ export default function AddBudgetModal({
             </div>
           </label>
 
-          <label className="block">
-            <span className="mb-100 block text-xs font-bold text-grey-500">
-              Theme
-            </span>
-            <div className="relative">
-              <select
-                name="color"
-                value={themeColor}
-                onChange={(event) => setThemeColor(event.target.value)}
-                className="field appearance-none"
-              >
-                {themes.map((theme) => (
-                  <option key={theme.value} value={theme.value}>
-                    {theme.name}
-                  </option>
-                ))}
-              </select>
-              <span className="pointer-events-none absolute inset-y-0 left-300 flex items-center">
-                <span
-                  className="h-4 w-4 rounded-full"
-                  style={{ backgroundColor: themeColor }}
-                />
-              </span>
-            </div>
-          </label>
+          <ThemeSelect value={themeColor} usedColors={usedColors} onChange={setThemeColor} />
 
           <button className="button mt-200 w-full" type="submit">
             Add Budget
@@ -138,8 +107,10 @@ export default function AddBudgetModal({
 
 export function BudgetMenu({
   budget,
+  usedColors,
 }: {
   budget: BudgetModalData;
+  usedColors: string[];
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mode, setMode] = useState<"edit" | "delete" | null>(null);
@@ -249,7 +220,7 @@ export function BudgetMenu({
 
             <ThemeSelect 
               value={themeColor}
-              usedColors={[]}
+              usedColors={usedColors}
               currentColor={budget.color}
               onChange={setThemeColor}
             />

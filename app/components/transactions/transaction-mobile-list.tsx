@@ -2,6 +2,7 @@
 
 import { formatCurrency } from "@/lib/format"
 import { Transaction } from "./types"
+import { TransactionAvatar } from "./transaction-avatar-picker"
 
 type Props = {
     transactions: Transaction[]
@@ -20,9 +21,7 @@ export default function TransactionMobileList({
                 return (
                     <div key={transaction.id} className="flex items-center justify-between gap-3 py-3">
                         <div className="flex min-w-0 items-center gap-300">
-                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: transaction.categoryColor }}>
-                                {transaction.description.charAt(0).toUpperCase()}
-                            </span>
+                            <TransactionAvatar avatarId={transaction.avatar} />
 
                             <div className="min-w-0">
                                 <p className="truncate font-bold text-grey-900">{transaction.description}</p>
