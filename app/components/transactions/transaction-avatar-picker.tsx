@@ -52,6 +52,7 @@ function Avatar({ avatarId, size = "h-10 w-10" }: { avatarId: string; size?: str
       alt=""
       width={40}
       height={40}
+      unoptimized
       className={`${size} shrink-0 rounded-full object-cover`}
     />
   );
