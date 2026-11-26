@@ -1,29 +1,59 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
-export const TRANSACTION_AVATARS = [
-  { id: "receipt", label: "Receipt", symbol: "▤", color: "#201f24" },
-  { id: "home", label: "Home", symbol: "⌂", color: "#c94736" },
-  { id: "shopping", label: "Shopping", symbol: "◈", color: "#f2c94c" },
-  { id: "travel", label: "Travel", symbol: "➤", color: "#277c78" },
-  { id: "entertainment", label: "Entertainment", symbol: "◆", color: "#826cb0" },
-  { id: "food", label: "Food", symbol: "●", color: "#c47b4d" },
-  { id: "health", label: "Health", symbol: "+", color: "#597c7c" },
-  { id: "utilities", label: "Utilities", symbol: "⌁", color: "#82c9d7" },
-  { id: "person", label: "Person", symbol: "●", color: "#af81ba" },
+const AVATAR_FILES = [
+  "aqua-flow-utilities.jpg",
+  "buzz-marketing-group.jpg",
+  "bytewise.jpg",
+  "daniel-carter.jpg",
+  "ecofuel-energy.jpg",
+  "elevate-education.jpg",
+  "ella-phillips.jpg",
+  "emma-richardson.jpg",
+  "ethan-clark.jpg",
+  "flavor-fiesta.jpg",
+  "green-plate-eatery.jpg",
+  "harper-edwards.jpg",
+  "james-thompson.jpg",
+  "liam-hughes.jpg",
+  "lily-ramirez.jpg",
+  "mason-martinez.jpg",
+  "nimbus-data-storage.jpg",
+  "pixel-playground.jpg",
+  "rina-sato.jpg",
+  "savory-bites-bistro.jpg",
+  "sebastian-cook.jpg",
+  "serenity-spa-and-wellness.jpg",
+  "sofia-peterson.jpg",
+  "spark-electric-solutions.jpg",
+  "sun-park.jpg",
+  "swift-ride-share.jpg",
+  "technova-innovations.jpg",
+  "urban-services-hub.jpg",
+  "william-harris.jpg",
+  "yuna-kim.jpg",
 ] as const;
 
+export const TRANSACTION_AVATARS = AVATAR_FILES.map((file) => ({
+  id: file,
+  file,
+  label: file.replace(/\.jpg$/, "").replaceAll("-", " "),
+}));
+
+const fallbackAvatar = TRANSACTION_AVATARS[0];
+
 function Avatar({ avatarId, size = "h-10 w-10" }: { avatarId: string; size?: string }) {
-  const avatar = TRANSACTION_AVATARS.find((item) => item.id === avatarId) ?? TRANSACTION_AVATARS[0];
+  const avatar = TRANSACTION_AVATARS.find((item) => item.id === avatarId) ?? fallbackAvatar;
   return (
-    <span
-      className={`grid ${size} shrink-0 place-items-center rounded-full text-lg font-bold text-white`}
-      style={{ backgroundColor: avatar.color }}
-      aria-hidden="true"
-    >
-      {avatar.symbol}
-    </span>
+    <Image
+      src={`/avatars/${avatar.file}`}
+      alt=""
+      width={40}
+      height={40}
+      className={`${size} shrink-0 rounded-full object-cover`}
+    />
   );
 }
 
@@ -33,7 +63,7 @@ export function TransactionAvatar({ avatarId }: { avatarId?: string | null }) {
 
 export default function TransactionAvatarPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const [isOpen, setIsOpen] = useState(false);
-  const selected = TRANSACTION_AVATARS.find((avatar) => avatar.id === value) ?? TRANSACTION_AVATARS[0];
+  const selected = TRANSACTION_AVATARS.find((avatar) => avatar.id === value) ?? fallbackAvatar;
 
   return (
     <div className="relative">
