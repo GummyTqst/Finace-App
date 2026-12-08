@@ -3,6 +3,21 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/config/prisma";
 import z from "zod";
 import { getExchangeRate } from "@/lib/currency";
+import bcrypt from "bcrypt";
+
+export async function DELETE(request: NextRequest) {
+  const user = await requireUser(request);
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const parsed = z.object({ password: z.string().min(1), confirmation: z.literal("DELETE") })
+    .safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: "Enter your password and type DELETE to confirm." }, { status: 400 });
+  if (!(await bcrypt.compare(parsed.data.password, user.password))) {
+    return NextResponse.json({ error: "Your password is incorrect." }, { status: 403 });
+  }
+  // Related accounts, transactions, goals, contributions, bills, and tokens cascade.
+  await prisma.user.delete({ where: { id: user.id } });
+  return NextResponse.json({ ok: true });
+}
 
 const updateSchema = z.object({
   currency: z.enum(["EUR", "USD", "GBP", "DKK", "SEK", "NOK"]),
