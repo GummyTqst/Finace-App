@@ -7,6 +7,7 @@ import {
   SpendingSummary,
 } from "@/components/budgets/budget-visuals";
 import { apiFetch } from "@/lib/api";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 export const dynamic = "force-dynamic";
 
@@ -55,10 +56,10 @@ export default async function BudgetsPage() {
           <h1 className="text-2xl font-bold text-grey-900">Budgets</h1>
           <p className="text-sm capitalize text-grey-500">{monthLabel}</p>
         </div>
-        <AddBudgetModal
+        <DemoControls><AddBudgetModal
           usedCategories={data.budgets.map((budget) => budget.name)}
           usedColors={data.budgets.map((budget) => budget.color)}
-        />
+        /></DemoControls>
       </header>
 
       <div className="grid grid-cols-1 gap-400 xl:grid-cols-[minmax(300px,0.8fr)_minmax(0,1.2fr)]">
@@ -84,7 +85,7 @@ export default async function BudgetsPage() {
             <BudgetDetailCard
               key={budget.id}
               budget={budget}
-              menu={<BudgetMenu budget={budget} usedColors={data.budgets.map((item) => item.color)} />}
+              menu={<DemoControls><BudgetMenu budget={budget} usedColors={data.budgets.map((item) => item.color)} /></DemoControls>}
               currency={data.currency}
             />
           ))}

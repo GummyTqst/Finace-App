@@ -7,6 +7,7 @@ import TransactionTable from "./transaction-table";
 import TransactionMobileList from "./transaction-mobile-list";
 import TransactionPagination from "./transaction-pagination";
 import TransactionModal from "./transaction-modal";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 type Props = {
     data: TransactionPageData;
@@ -41,9 +42,9 @@ export default function TransactionPage({
                         </p>
                     </div>
 
-                    <button type="button" onClick={() => setIsModalOpen(true)} className="button w-full sm:w-auto">
+                    <DemoControls><button type="button" onClick={() => setIsModalOpen(true)} className="button w-full sm:w-auto">
                         + Add transaction
-                    </button>
+                    </button></DemoControls>
                 </header>
 
                 <section className="rounded-2xl bg-white p-3 sm:p-5">

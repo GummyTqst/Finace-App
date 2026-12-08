@@ -11,6 +11,7 @@ import {
   toggleBill,
 } from "@/lib/finance-actions";
 import { formatCurrency } from "@/lib/format";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 type Bill = {
   id: string;
@@ -28,6 +29,7 @@ type Bill = {
 };
 
 type Props = {
+  referenceDate?: string;
   bills: Bill[];
   currency: string;
   accounts: { id: string; name: string }[];
@@ -122,30 +124,31 @@ function ordinal(day: number) {
   return `${day}${suffix}`;
 }
 
-function daysUntilDue(day: number) {
-  const today = new Date();
+function daysUntilDue(day: number, today = new Date()) {
   const currentDay = today.getDate();
   const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
   return day >= currentDay ? day - currentDay : daysInMonth - currentDay + day;
 }
 
-function isPaidThisMonth(bill: Bill) {
+function isPaidThisMonth(bill: Bill, now = new Date()) {
   if (!bill.lastPaidDate) return false;
   const paidAt = new Date(bill.lastPaidDate);
-  const now = new Date();
   return paidAt.getFullYear() === now.getFullYear() && paidAt.getMonth() === now.getMonth();
 }
 
-export default function RecurringBillsPage({ bills, currency, accounts, categories }: Props) {
+export default function RecurringBillsPage({ bills, currency, accounts, categories, referenceDate }: Props) {
+  const now = referenceDate ? new Date(referenceDate) : new Date();
+  const paidInMonth = (bill: Bill) => isPaidThisMonth(bill, now);
+  const daysToDue = (day: number) => daysUntilDue(day, now);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("latest");
   const [showAddForm, setShowAddForm] = useState(false);
 
   const activeBills = bills.filter((bill) => bill.active);
   const total = activeBills.reduce((sum, bill) => sum + bill.amount, 0);
-  const paidBills = activeBills.filter(isPaidThisMonth);
-  const upcomingBills = activeBills.filter((bill) => !isPaidThisMonth(bill));
-  const dueSoon = upcomingBills.filter((bill) => daysUntilDue(bill.dueDay) <= 7);
+  const paidBills = activeBills.filter(paidInMonth);
+  const upcomingBills = activeBills.filter((bill) => !paidInMonth(bill));
+  const dueSoon = upcomingBills.filter((bill) => daysToDue(bill.dueDay) <= 7);
   const paidTotal = paidBills.reduce((sum, bill) => sum + bill.amount, 0);
   const upcomingTotal = upcomingBills.reduce((sum, bill) => sum + bill.amount, 0);
   const dueSoonTotal = dueSoon.reduce((sum, bill) => sum + bill.amount, 0);
@@ -155,8 +158,8 @@ export default function RecurringBillsPage({ bills, currency, accounts, categori
     )].sort((a, b) => {
       if (sort === "amount") return b.amount - a.amount;
       if (sort === "name") return a.name.localeCompare(b.name);
-      if (sort === "earliest") return daysUntilDue(a.dueDay) - daysUntilDue(b.dueDay);
-      return daysUntilDue(b.dueDay) - daysUntilDue(a.dueDay);
+      if (sort === "earliest") return daysToDue(a.dueDay) - daysToDue(b.dueDay);
+      return daysToDue(b.dueDay) - daysToDue(a.dueDay);
     });
 
   const [editingBillId, setEditingBillId] = useState<string | null>(null);
@@ -168,9 +171,9 @@ export default function RecurringBillsPage({ bills, currency, accounts, categori
           <h1 className="text-3xl font-bold tracking-tight text-grey-900">Recurring Bills</h1>
           <p className="mt-100 text-sm text-grey-500">Keep track of your regular payments.</p>
         </div>
-        <button type="button" className="button" onClick={() => setShowAddForm((open) => !open)}>
+        <DemoControls><button type="button" className="button" onClick={() => setShowAddForm((open) => !open)}>
           {showAddForm ? "Close" : "+ Add bill"}
-        </button>
+        </button></DemoControls>
       </header>
 
       {showAddForm && (
@@ -240,8 +243,8 @@ export default function RecurringBillsPage({ bills, currency, accounts, categori
           <ul className="divide-y divide-beige-100">
             {visibleBills.length === 0 && <li className="px-200 py-700 text-center text-sm text-grey-500">No recurring bills found.</li>}
             {visibleBills.map((bill, index) => {
-              const isDueSoon = daysUntilDue(bill.dueDay) <= 7;
-              const paidThisMonth = isPaidThisMonth(bill);
+              const isDueSoon = daysToDue(bill.dueDay) <= 7;
+              const paidThisMonth = paidInMonth(bill);
               return (
                 <li key={bill.id} className={`px-200 py-350 ${!bill.active ? "opacity-55" : ""}`}>
                   <div className="grid grid-cols-[minmax(0,1fr)_8rem_7rem] items-center gap-300 sm:grid-cols-[minmax(0,1fr)_10rem_7rem]">
@@ -266,7 +269,7 @@ export default function RecurringBillsPage({ bills, currency, accounts, categori
                   </span>
                   <span className={`text-right text-sm font-bold ${isDueSoon && !paidThisMonth ? "text-red-600" : "text-grey-900"}`}>{formatCurrency(bill.amount, currency)}</span>
                   </div>
-                  <div className="mt-250 flex flex-wrap items-center gap-200 pl-11 text-xs">
+                  <DemoControls><div className="mt-250 flex flex-wrap items-center gap-200 pl-11 text-xs">
                     {bill.active && (bill.accountId ? (
                       <form action={markBillPaid}>
                         <input type="hidden" name="id" value={bill.id} />
@@ -282,7 +285,7 @@ export default function RecurringBillsPage({ bills, currency, accounts, categori
                     <button type="button" onClick={() => setEditingBillId(editingBillId === bill.id ? null : bill.id)} className="text-grey-500 hover:text-grey-900">Edit</button>
                     <form action={toggleBill}><input type="hidden" name="id" value={bill.id} /><input type="hidden" name="active" value={String(!bill.active)} /><button type="submit" className="text-grey-500 hover:text-grey-900">{bill.active ? "Pause" : "Resume"}</button></form>
                     <form action={deleteBill} onSubmit={(event) => { if (!window.confirm(`Delete ${bill.name}?`)) event.preventDefault(); }}><input type="hidden" name="id" value={bill.id} /><button type="submit" className="text-red-600 hover:text-red-800">Delete</button></form>
-                  </div>
+                  </div></DemoControls>
                   {editingBillId === bill.id && <div className="mt-300 rounded-xl bg-beige-100 p-300"><BillForm action={editBill} bill={bill} accounts={accounts} categories={categories} onCancel={() => setEditingBillId(null)} /></div>}
                 </li>
               );

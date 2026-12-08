@@ -1,4 +1,6 @@
 import { apiFetch } from "@/lib/api";
+import { cookies } from "next/headers";
+import { demoDate } from "@/lib/demo-data";
 import { redirect } from "next/navigation";
 import RecurringBillsPage from "@/components/recurring-bills/recurring-bills-page";
 type Bill = {
@@ -31,5 +33,6 @@ export default async function BillsPage() {
   } catch {
     redirect("/login");
   }
-  return <RecurringBillsPage bills={data.bills} currency={data.currency} accounts={accounts} categories={categories} />;
+  const demo = (await cookies()).get("demo")?.value === "true";
+  return <RecurringBillsPage bills={data.bills} currency={data.currency} accounts={accounts} categories={categories} referenceDate={demo ? demoDate : undefined} />;
 }

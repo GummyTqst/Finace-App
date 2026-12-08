@@ -26,7 +26,7 @@ export default function ProceedPage() {
             <h2 className="mt-500 text-2xl font-bold">Try Demo Mode</h2>
             <p className="mt-200 text-grey-500">Explore the finance dashboard before creating an account.</p>
             <FeatureList items={demoFeatures} />
-            <button type="button" disabled className="mt-700 w-full rounded-xl border border-grey-300 px-400 py-350 font-bold text-grey-500">Demo coming soon</button>
+            <Link href="/demo" prefetch={false} className="mt-700 block w-full rounded-xl border border-grey-300 px-400 py-350 text-center font-bold text-grey-900 hover:bg-beige-100">Start Demo</Link>
           </article>
 
           <article className="rounded-2xl border-2 border-green bg-white/80 p-600 shadow-sm">

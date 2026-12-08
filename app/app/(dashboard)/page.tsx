@@ -4,6 +4,7 @@ import RecurringBillsSummary from "@/components/overview/recurring-bills-summary
 import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/format";
 import Link from "next/link";
+import { TransactionAvatar } from "@/components/transactions/transaction-avatar-picker";
 import { redirect } from "next/navigation";
 
 
@@ -40,6 +41,7 @@ type OverviewData = {
     dueSoon: number;
   };
   recentTransactions: {
+    avatar?: string;
     id: string;
     description: string;
     amount: number;
@@ -75,7 +77,7 @@ function SummaryCard({
 }
 
 
-export function PotsSummary({
+function PotsSummary({
     pots = [],
     totalSaved,
     currency = "EUR",
@@ -215,10 +217,10 @@ export default async function OverviewPage() {
                                 className="flex items-center justify-between py-150"
                             >
                                 <div className="flex items-center gap-200">
-                                <span
+                                {t.avatar ? <TransactionAvatar avatarId={t.avatar} /> : <span
                                     className="w-10 h-10 rounded-full"
                                     style={{ backgroundColor: t.categoryColor }}
-                                />
+                                />}
                                 <div>
                                     <p className="font-medium text-grey-900">{t.description}</p>
                                     <p className="text-xs text-grey-500">{t.category}</p>

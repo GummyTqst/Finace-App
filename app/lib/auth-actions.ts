@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 export async function logout() {
   const cookieStore = await cookies();
+  cookieStore.delete("demo");
   cookieStore.delete("token");
   cookieStore.delete("refreshToken");
   redirect("/login");

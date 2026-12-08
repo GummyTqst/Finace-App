@@ -49,6 +49,7 @@ export default async function signupAction(_previous: SignupState, formData: For
 
   const tokens = await loginResponse.json();
   const cookieStore = await cookies();
+  cookieStore.delete("demo");
   cookieStore.set("token", tokens.token, { expires: new Date(tokens.expiresIn) });
   cookieStore.set("refreshToken", tokens.refreshToken, { expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30) });
   redirect("/onboarding");

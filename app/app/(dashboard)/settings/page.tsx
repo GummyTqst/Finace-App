@@ -3,6 +3,7 @@ import { formatCurrency } from "@/lib/format";
 import { addMoneyToBalance, updateCurrency } from "@/lib/finance-actions";
 import { redirect } from "next/navigation";
 import SettingsTab from "@/components/settings/settings-tabs";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 type SettingsData = {
   user: {
@@ -87,7 +88,7 @@ export default async function SettingsPage() {
                   </div>
                 </dl>
 
-                <form action={updateCurrency} className="mt-400 flex max-w-sm gap-200">
+                <DemoControls><form action={updateCurrency} className="mt-400 flex max-w-sm gap-200">
                   <select name="currency" defaultValue={data.user.currency} className="field">
                     <option value="EUR">EUR — Euro</option>
                     <option value="USD">USD — US Dollar</option>
@@ -97,7 +98,7 @@ export default async function SettingsPage() {
                     <option value="NOK">NOK — Norwegian Krone</option>
                   </select>
                   <button className="button" type="submit">Save</button>
-                </form>
+                </form></DemoControls>
               </div>
             ),
           },
@@ -122,7 +123,7 @@ export default async function SettingsPage() {
                   </strong>
                 </div>
 
-                <form
+                <DemoControls><form
                   action={addMoneyToBalance}
                   className="mt-400 flex flex-col gap-200 sm:flex-row"
                 >
@@ -156,7 +157,7 @@ export default async function SettingsPage() {
                   <button className="button" type="submit">
                     Add money
                   </button>
-                </form>
+                </form></DemoControls>
               </div>
             ),
           },
@@ -188,12 +189,12 @@ export default async function SettingsPage() {
                   Permanently delete your account and all associated data.
                 </p>
 
-                <button
+                <DemoControls><button
                   type="button"
                   className="mt-300 rounded-lg bg-red-600 px-300 py-200 text-sm font-medium text-white hover:bg-red-700"
                 >
                   Delete account
-                </button>
+                </button></DemoControls>
               </div>
             ),
           },

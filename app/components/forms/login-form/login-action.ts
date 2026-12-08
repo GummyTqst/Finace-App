@@ -68,6 +68,7 @@ export default async function loginAction(
   const json = await response.json();
 
   const cookieStore = await cookies();
+  cookieStore.delete("demo");
   cookieStore.set("token", json.token, { expires: new Date(json.expiresIn) });
   cookieStore.set("refreshToken", json.refreshToken, {
     expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30),

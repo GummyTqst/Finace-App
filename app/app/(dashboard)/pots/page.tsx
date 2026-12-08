@@ -2,6 +2,7 @@ import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/format";
 import { AddPotModal, PotActions, PotMenu } from "@/components/pots/pot-modals";
 import { redirect } from "next/navigation";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 type Pot = {
   id: string;
@@ -26,7 +27,7 @@ export default async function PotsPage() {
             Set money aside for the things that matter.
           </p>
         </div>
-        <AddPotModal usedColors={data.pots.map((pot) => pot.color)} />
+        <DemoControls><AddPotModal usedColors={data.pots.map((pot) => pot.color)} /></DemoControls>
       </div>
       <div className="grid grid-cols-1 gap-400 md:grid-cols-2">
         {data.pots.map((p) => (
@@ -40,7 +41,7 @@ export default async function PotsPage() {
                 />
                 <h2 className="font-bold text-grey-900">{p.name}</h2>
               </div>
-              <PotMenu pot={p} usedColors={data.pots.map((pot) => pot.color)} />
+              <DemoControls><PotMenu pot={p} usedColors={data.pots.map((pot) => pot.color)} /></DemoControls>
             </div>
             <div className="mt-600">
               <div className="flex items-end justify-between gap-300">
@@ -70,7 +71,7 @@ export default async function PotsPage() {
                 </span>
               </div>
             </div>
-              <PotActions pot={p} currency={data.currency} />
+              <DemoControls><PotActions pot={p} currency={data.currency} /></DemoControls>
           </article>
         ))}
       </div>

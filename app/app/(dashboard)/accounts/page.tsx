@@ -2,6 +2,7 @@ import { apiFetch } from "@/lib/api";
 import { createAccount, deleteAccount, editAccount } from "@/lib/finance-actions";
 import { formatCurrency } from "@/lib/format";
 import { redirect } from "next/navigation";
+import { DemoControls } from "@/components/demo/demo-provider";
 
 type Account = {
     id: string;
@@ -38,7 +39,7 @@ export default async function AccountsPage() {
                     Add account
                 </h2>
 
-                <form action={createAccount} className="grid gap-200 md:grid-cols-2">
+                <DemoControls><form action={createAccount} className="grid gap-200 md:grid-cols-2">
                     <input name="name" required placeholder="Account name" className="field" />
 
                     <select name="type" className="field">
@@ -66,7 +67,7 @@ export default async function AccountsPage() {
                     <button className="button md:col-span-2" type="submit">
                         Add Account
                     </button>
-                </form>
+                </form></DemoControls>
             </section>
 
             <section className="space-y-300">
@@ -99,7 +100,7 @@ export default async function AccountsPage() {
                         Edit account
                     </summary>
 
-                    <form
+                    <DemoControls><form
                         action={editAccount}
                         className="mt-300 grid gap-200 md:grid-cols-2"
                     >
@@ -147,10 +148,10 @@ export default async function AccountsPage() {
                         <button className="button" type="submit">
                         Save Changes
                         </button>
-                    </form>
+                    </form></DemoControls>
                     </details>
 
-                    <form action={deleteAccount} className="mt-300">
+                    <DemoControls><form action={deleteAccount} className="mt-300">
                     <input
                         type="hidden"
                         name="id"
@@ -163,7 +164,7 @@ export default async function AccountsPage() {
                     >
                         Delete account
                     </button>
-                    </form>
+                    </form></DemoControls>
                 </article>
                 ))}
             </section>
